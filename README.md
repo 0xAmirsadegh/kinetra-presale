@@ -6,7 +6,7 @@
 ![Solidity](https://img.shields.io/badge/Solidity-0.8.28-363636)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
-**Live demo: [kinetra-presale.netlify.app](https://kinetra-presale.netlify.app)**. Connect any browser wallet, get free test ETH (we pay the fee) and join the sale.
+**Live demo: [kinetra-presale.netlify.app](https://kinetra-presale.netlify.app)**. Connect any browser wallet, get free test ETH (we pay the fee) and join the sale. Short version for non-developers: [CASE_STUDY.md](CASE_STUDY.md).
 
 > Demo project. Kinetra is a fictional brand, deployed on Base Sepolia testnet for demonstration only. Not audited; do not use with real funds without an independent security review.
 
