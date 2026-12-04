@@ -117,8 +117,8 @@ h1, h2, h3, p { margin: 0; }
 .progress { position: relative; height: 14px; border-radius: 999px; background: var(--surface-2); }
 .progress-fill { position: absolute; inset: 0 auto 0 0; border-radius: 999px; background: linear-gradient(90deg, var(--amber), #f7b733); }
 .progress-soft { position: absolute; top: -6px; width: 2px; height: 26px; background: var(--green); transform: translateX(-1px); }
-.progress-labels { position: relative; display: flex; justify-content: space-between; min-height: 22px; font: 500 13px var(--mono); color: var(--muted); }
-.progress-labels span:last-child { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+.progress-labels { position: relative; display: flex; justify-content: flex-end; min-height: 22px; font: 500 13px var(--mono); color: var(--muted); }
+.soft-label { position: absolute; top: 0; white-space: nowrap; }
 .soft-ok { color: var(--green); }
 
 .facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0; }

@@ -12,7 +12,9 @@ export function fmt(value: bigint | undefined, maxDecimals = 2): string {
 export function fmtEth(value: bigint | undefined, maxDecimals = 4): string {
   if (value === undefined) return "—";
   const n = Number(formatUnits(value, 18));
-  return n.toLocaleString("en-US", { maximumFractionDigits: maxDecimals });
+  // Small amounts keep two significant digits instead of being rounded (0.00016, not 0.0002).
+  const digits = n > 0 && n < 1 ? Math.min(8, Math.max(maxDecimals, Math.ceil(-Math.log10(n)) + 2)) : maxDecimals;
+  return n.toLocaleString("en-US", { maximumFractionDigits: digits });
 }
 
 export function shortAddress(address: string): string {

@@ -19,6 +19,10 @@ export function SaleCard({ sale }: { sale: Sale }) {
   const raisedPct = sale.hardCap > 0n ? Number((sale.totalRaised * 10_000n) / sale.hardCap) / 100 : 0;
   const softPct = sale.hardCap > 0n ? Number((sale.softCap * 10_000n) / sale.hardCap) / 100 : 0;
   const softReached = sale.softCap > 0n && sale.totalRaised >= sale.softCap;
+  const raisedLabel =
+    sale.totalRaised > 0n && raisedPct < 0.1
+      ? "<0.1%"
+      : `${raisedPct.toLocaleString("en-US", { maximumFractionDigits: 1 })}%`;
 
   let countdown = "";
   if (sale.phase === "Upcoming") countdown = `Starts in ${duration(sale.allowlistStart - now)}`;
@@ -51,14 +55,17 @@ export function SaleCard({ sale }: { sale: Sale }) {
       </div>
 
       <div className="progress" role="img" aria-label={`${raisedPct}% of the hard cap raised`}>
-        <div className="progress-fill" style={{ width: `${Math.min(100, raisedPct)}%` }} />
+        <div className="progress-fill" style={{ width: `${Math.min(100, raisedPct)}%`, minWidth: sale.totalRaised > 0n ? 8 : 0 }} />
         <div className="progress-soft" style={{ left: `${softPct}%` }} />
       </div>
       <div className="progress-labels">
-        <span>{raisedPct.toLocaleString("en-US", { maximumFractionDigits: 1 })}%</span>
-        <span className={softReached ? "soft-ok" : ""} style={{ left: `${softPct}%` }}>
-          {softReached ? "✓ Soft cap reached" : `Soft cap ${fmtEth(sale.softCap)} ETH`}
+        <span
+          className={`soft-label${softReached ? " soft-ok" : ""}`}
+          style={{ left: `${softPct}%`, transform: softPct > 60 ? "translateX(calc(-100% + 6px))" : "translateX(-6px)" }}
+        >
+          {softReached ? "✓ Soft cap reached" : `↑ Soft cap ${fmtEth(sale.softCap)} ETH`}
         </span>
+        <span>{raisedLabel} of hard cap</span>
       </div>
 
       <dl className="facts">
