@@ -61,6 +61,31 @@ The [`app/`](app) folder holds the front-end, deployed on Netlify.
 cd app && npm install && npm run dev
 ```
 
+## Vesting, proven on-chain
+
+The public round runs for weeks, so a second, short **seed round** was run end to end to show finalization and vested claims on a real chain. The dApp's *Vesting, proven live* section reads it directly from the contract.
+
+| | |
+|---|---|
+| Round | [`0xAf59C9246bD3FEdFADbebaB750E1D8Ec0030F2f5`](https://sepolia.basescan.org/address/0xAf59C9246bD3FEdFADbebaB750E1D8Ec0030F2f5) |
+| Raised | 0.0032 ETH from two demo buyers (soft cap 0.0002 ETH) |
+| Release | 20% at TGE, the rest linearly over 90 days |
+| Finalized | Dec 4, 2026 · [tx](https://sepolia.basescan.org/tx/0x4c9df2ff7196fe2043537bba05c03a807139696dc70448eeb1b1a5249bd2442a) |
+| First claim | Demo buyer 1 received 400 KNTR at TGE · [tx](https://sepolia.basescan.org/tx/0x5ca9ccae5ad437f033aa7802768a2d9b1216cd45a80a0debbfdd5a82008ea38d) |
+
+Each buyer's unlocked amount follows one formula:
+
+```
+vested(t) = total × 20%  +  total × 80% × (t − claimStart) / 90 days
+```
+
+| Wallet | Bought | At TGE | Day 30 | Day 60 | Day 90 |
+|---|---|---|---|---|---|
+| Demo buyer 1 [`0xD7b6…90Fc`](https://sepolia.basescan.org/token/0xe423e855fF5e733A49f1786537692dEb4c8F1430?a=0xD7b6FBe6c681E5cbb33AD599edcce1ad473690Fc) | 2,000 KNTR | 400 | 933 | 1,467 | 2,000 |
+| Demo buyer 2 [`0xA6e4…064E`](https://sepolia.basescan.org/token/0xe423e855fF5e733A49f1786537692dEb4c8F1430?a=0xA6e488aB6d4F14A2556FD240f90E0EB1dfA6064E) | 1,200 KNTR | 240 | 560 | 880 | 1,200 |
+
+Demo buyer 1 claims along the way; Demo buyer 2 never claims, so its claimable balance keeps growing. For any wallet, the dApp recomputes the formula at the exact block the contract answered and checks it against `vestedAmount()`.
+
 ## Design decisions
 
 - **Phase is derived, not stored.** `phase()` is computed from time, caps and two flags, so the contract can never get stuck in a stale state.
@@ -107,6 +132,7 @@ forge script script/Deploy.s.sol --rpc-url base_sepolia \
 | KinetraToken | [`0xe423e855fF5e733A49f1786537692dEb4c8F1430`](https://sepolia.basescan.org/address/0xe423e855fF5e733A49f1786537692dEb4c8F1430#code) |
 | TokenPresale (public round) | [`0xc58505f22cd6CE56c3F179847eB90F0A4Ed89Ded`](https://sepolia.basescan.org/address/0xc58505f22cd6CE56c3F179847eB90F0A4Ed89Ded#code) |
 | EthFaucet | [`0x043Df84C2dD5015e18e3f06630E0D379d3E8b326`](https://sepolia.basescan.org/address/0x043Df84C2dD5015e18e3f06630E0D379d3E8b326#code) |
+| TokenPresale (seed round, finalized) | [`0xAf59C9246bD3FEdFADbebaB750E1D8Ec0030F2f5`](https://sepolia.basescan.org/address/0xAf59C9246bD3FEdFADbebaB750E1D8Ec0030F2f5#code) |
 
 ## Security notes
 

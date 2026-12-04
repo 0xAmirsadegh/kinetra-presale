@@ -10,6 +10,29 @@ export const ADDRESSES = {
   faucet: "0x043Df84C2dD5015e18e3f06630E0D379d3E8b326",
 } as const;
 
+/**
+ * A short, already-finalized round used to prove vesting end to end.
+ * Leave `address` empty to hide the section.
+ */
+export const SEED_ROUND = {
+  address: "0xAf59C9246bD3FEdFADbebaB750E1D8Ec0030F2f5" as `0x${string}` | "",
+  buyers: [
+    { label: "Demo buyer 1", address: "0xD7b6FBe6c681E5cbb33AD599edcce1ad473690Fc" },
+    { label: "Demo buyer 2", address: "0xA6e488aB6d4F14A2556FD240f90E0EB1dfA6064E" },
+  ],
+  /** On-chain evidence: finalize and claim transactions. */
+  proofs: [
+    { label: "Round finalized", hash: "0x4c9df2ff7196fe2043537bba05c03a807139696dc70448eeb1b1a5249bd2442a" },
+    { label: "Buyer 1 claims TGE unlock", hash: "0x5ca9ccae5ad437f033aa7802768a2d9b1216cd45a80a0debbfdd5a82008ea38d" },
+  ] as { label: string; hash: string }[],
+};
+
+/** Multicall3: lets us read the block timestamp in the same call as vestedAmount(). */
+export const multicall3 = {
+  address: "0xcA11bde05977b3631167028862bE2a173976CA11",
+  abi: parseAbi(["function getCurrentBlockTimestamp() view returns (uint256 timestamp)"]),
+} as const;
+
 export const tokenAbi = parseAbi([
   "function balanceOf(address account) view returns (uint256)",
   "function totalSupply() view returns (uint256)",

@@ -1,8 +1,10 @@
 import { useAccount, useReadContracts } from "wagmi";
-import { PHASES, presale, type PhaseName } from "./contracts";
+import type { Address } from "viem";
+import { ADDRESSES, PHASES, presaleAbi, type PhaseName } from "./contracts";
 
-/** All public sale data in one multicall, refreshed every 10 s. */
-export function useSale() {
+/** All public data of a sale round in one multicall, refreshed every 10 s. */
+export function useSale(address: Address = ADDRESSES.presale, enabled = true) {
+  const presale = { address, abi: presaleAbi } as const;
   const { data, isLoading, refetch } = useReadContracts({
     contracts: [
       { ...presale, functionName: "phase" },
@@ -20,7 +22,7 @@ export function useSale() {
       { ...presale, functionName: "totalRaised" },
       { ...presale, functionName: "totalSold" },
     ],
-    query: { refetchInterval: 10_000 },
+    query: { enabled, refetchInterval: 10_000 },
   });
 
   const r = (i: number) => data?.[i]?.result;
@@ -52,6 +54,7 @@ export type Sale = ReturnType<typeof useSale>;
 /** The connected wallet's position in the sale. */
 export function usePosition() {
   const { address } = useAccount();
+  const presale = { address: ADDRESSES.presale, abi: presaleAbi } as const;
   const args = address ? ([address] as const) : undefined;
   const { data } = useReadContracts({
     contracts: [

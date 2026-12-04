@@ -1,10 +1,11 @@
 import { useAccount } from "wagmi";
-import { ADDRESSES, CHAIN_ID, REPO_URL } from "./contracts";
+import { ADDRESSES, CHAIN_ID, REPO_URL, SEED_ROUND } from "./contracts";
 import { addressUrl, shortAddress } from "./format";
 import { useSale } from "./useSale";
 import { Header, WalletButton } from "./components/Header";
 import { SaleCard } from "./components/SaleCard";
 import { BuyCard } from "./components/BuyCard";
+import { SeedRound } from "./components/SeedRound";
 
 const PROTECTIONS = [
   {
@@ -45,6 +46,9 @@ const CONTRACTS = [
   { name: "TokenPresale", address: ADDRESSES.presale, role: "Sale, refunds and vested claims" },
   { name: "KinetraToken", address: ADDRESSES.token, role: "Fixed-supply ERC-20 (KNTR)" },
   { name: "EthFaucet", address: ADDRESSES.faucet, role: "Sponsored test ETH for visitors" },
+  ...(SEED_ROUND.address
+    ? [{ name: "TokenPresale (seed)", address: SEED_ROUND.address, role: "Finalized round used for the vesting demo" }]
+    : []),
 ];
 
 export default function App() {
@@ -76,6 +80,11 @@ export default function App() {
             <a className="btn btn-ghost" href="#protections">
               How your ETH is protected
             </a>
+            {SEED_ROUND.address && (
+              <a className="btn btn-ghost" href="#vesting">
+                See vesting live
+              </a>
+            )}
           </div>
         </section>
 
@@ -101,6 +110,8 @@ export default function App() {
             </article>
           )}
         </section>
+
+        <SeedRound />
 
         <section className="section" id="protections" aria-labelledby="protections-title">
           <div className="section-head">
