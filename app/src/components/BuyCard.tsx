@@ -158,7 +158,9 @@ export function BuyCard({ sale }: { sale: Sale }) {
             {error ? (
               <span className="field-error">{error}</span>
             ) : (
-              <span className="hint">You receive ≈ {fmt(receive, 2)} KNTR</span>
+              <span className="hint">
+                {value > 0n ? `You receive ≈ ${fmt(receive, 2)} KNTR` : `Enter an amount, e.g. 0.0003 ETH = ${fmt(sale.rate * 3n / 10_000n, 0)} KNTR`}
+              </span>
             )}
           </label>
           <button className="btn btn-primary btn-block" onClick={buy} disabled={buyTx.busy || !!error || value === 0n}>
