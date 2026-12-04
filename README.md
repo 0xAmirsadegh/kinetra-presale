@@ -6,6 +6,8 @@
 ![Solidity](https://img.shields.io/badge/Solidity-0.8.28-363636)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
+**Live demo: [kinetra-presale.netlify.app](https://kinetra-presale.netlify.app)**. Connect any browser wallet, get free test ETH (we pay the fee) and join the sale.
+
 > Demo project. Kinetra is a fictional brand, deployed on Base Sepolia testnet for demonstration only. Not audited; do not use with real funds without an independent security review.
 
 ---
@@ -43,6 +45,20 @@ stateDiagram-v2
     AwaitingFinalization --> Claimable: owner finalizes
     Claimable --> [*]: buyers claim vested tokens
     Refunding --> [*]: buyers refund in full
+```
+
+## Live demo dApp
+
+The [`app/`](app) folder holds the front-end, deployed on Netlify.
+
+- **Stack:** React, TypeScript, Vite, wagmi and viem. Browser wallets are discovered automatically through EIP-6963.
+- **Gasless onboarding:** a Netlify Function ([`app/netlify/functions/drip.ts`](app/netlify/functions/drip.ts)) acts as the relayer and calls `EthFaucet.dripTo`, so a brand-new wallet gets enough test ETH to buy. The relayer key lives only in Netlify's environment variables.
+- **One screen for the whole lifecycle:** the same card switches between buying, waiting for finalization, claiming vested tokens and refunding, based on the contract's `phase()`.
+- **Safe input:** limits, minimums and balance are checked before the wallet opens, and Max always keeps a little ETH back for gas.
+- **Resilient RPC:** reads, gas estimation and the relayer use a fallback list of public Base Sepolia RPCs.
+
+```bash
+cd app && npm install && npm run dev
 ```
 
 ## Design decisions
@@ -88,9 +104,9 @@ forge script script/Deploy.s.sol --rpc-url base_sepolia \
 
 | Contract | Address |
 |---|---|
-| KinetraToken | `0x…` |
-| TokenPresale (public round) | `0x…` |
-| EthFaucet | `0x…` |
+| KinetraToken | [`0xe423e855fF5e733A49f1786537692dEb4c8F1430`](https://sepolia.basescan.org/address/0xe423e855fF5e733A49f1786537692dEb4c8F1430#code) |
+| TokenPresale (public round) | [`0xc58505f22cd6CE56c3F179847eB90F0A4Ed89Ded`](https://sepolia.basescan.org/address/0xc58505f22cd6CE56c3F179847eB90F0A4Ed89Ded#code) |
+| EthFaucet | [`0x043Df84C2dD5015e18e3f06630E0D379d3E8b326`](https://sepolia.basescan.org/address/0x043Df84C2dD5015e18e3f06630E0D379d3E8b326#code) |
 
 ## Security notes
 
