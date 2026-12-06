@@ -2,7 +2,7 @@ import { useState } from "react";
 import { formatUnits, parseEther } from "viem";
 import { useAccount, useBalance, useReadContract } from "wagmi";
 import { useQueryClient } from "@tanstack/react-query";
-import { faucet, presale } from "../contracts";
+import { ADDRESSES, faucet, presale } from "../contracts";
 import { duration, fmt, fmtEth } from "../format";
 import type { Sale } from "../useSale";
 import { usePosition } from "../useSale";
@@ -10,6 +10,7 @@ import { useNow } from "../useNow";
 import { useTx } from "../useTx";
 import { useWrite } from "../useWrite";
 import { TxStatus } from "./TxStatus";
+import { AddTokenButton } from "./AddTokenButton";
 
 type Hash = `0x${string}`;
 const GAS_RESERVE = parseEther("0.00005"); // kept back for the buy transaction's own fee
@@ -115,6 +116,7 @@ export function BuyCard({ sale }: { sale: Sale }) {
           <dd>{fmt(pos.purchased, 0)} KNTR</dd>
         </div>
       </dl>
+      {pos.purchased > 0n && <AddTokenButton address={ADDRESSES.token} symbol="KNTR" />}
 
       {needsGas && (live || sale.phase === "Allowlist") && (
         <div className="notice">
