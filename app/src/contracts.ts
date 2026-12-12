@@ -24,6 +24,7 @@ export const SEED_ROUND = {
   proofs: [
     { label: "Round finalized", hash: "0x4c9df2ff7196fe2043537bba05c03a807139696dc70448eeb1b1a5249bd2442a" },
     { label: "Buyer 1 claims TGE unlock", hash: "0x5ca9ccae5ad437f033aa7802768a2d9b1216cd45a80a0debbfdd5a82008ea38d" },
+    { label: "Buyer 1 claims again, day 8", hash: "0x7fd2f50fff101878975a9aeee0fe40844ddf96ad99885f0113d4306292d4c26c" },
   ] as { label: string; hash: string }[],
 };
 

@@ -72,6 +72,7 @@ The public round runs for weeks, so a second, short **seed round** was run end t
 | Release | 20% at TGE, the rest linearly over 90 days |
 | Finalized | Dec 4, 2026 · [tx](https://sepolia.basescan.org/tx/0x4c9df2ff7196fe2043537bba05c03a807139696dc70448eeb1b1a5249bd2442a) |
 | First claim | Demo buyer 1 received 400 KNTR at TGE · [tx](https://sepolia.basescan.org/tx/0x5ca9ccae5ad437f033aa7802768a2d9b1216cd45a80a0debbfdd5a82008ea38d) |
+| Second claim | Dec 12, 2026 (day 8): Demo buyer 1 received another 140.7 KNTR as linear vesting unlocked · [tx](https://sepolia.basescan.org/tx/0x7fd2f50fff101878975a9aeee0fe40844ddf96ad99885f0113d4306292d4c26c) |
 
 Each buyer's unlocked amount follows one formula:
 
